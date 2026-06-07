@@ -139,6 +139,18 @@ class AddressBook {
     viewByState(state) {
         return this.contacts.filter(contact => contact.state === state);
     }
+
+    countByCity(city) {
+        return this.contacts
+            .filter(contact => contact.city === city)
+            .reduce(count => count + 1, 0);
+    }
+
+    countByState(state) {
+        return this.contacts
+            .filter(contact => contact.state === state)
+            .reduce(count => count + 1, 0);
+    }
 }
 
 let addressBook = new AddressBook();
@@ -169,11 +181,8 @@ try {
     addressBook.addContact(contact1);
     addressBook.addContact(contact2);
 
-    console.log("\nPersons in Noida:");
-    addressBook.viewByCity("Noida").forEach(contact => console.log(contact.toString()));
-
-    console.log("\nPersons in TamilNadu:");
-    addressBook.viewByState("TamilNadu").forEach(contact => console.log(contact.toString()));
+    console.log("Count by City Noida:", addressBook.countByCity("Noida"));
+    console.log("Count by State TamilNadu:", addressBook.countByState("TamilNadu"));
 
 } catch (error) {
     console.log(error.message);
