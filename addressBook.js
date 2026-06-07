@@ -125,6 +125,12 @@ class AddressBook {
     getContactCount() {
         return this.contacts.reduce(count => count + 1, 0);
     }
+
+    searchByCityOrState(city, state) {
+        return this.contacts.filter(contact =>
+            contact.city === city || contact.state === state
+        );
+    }
 }
 
 let addressBook = new AddressBook();
@@ -142,18 +148,22 @@ try {
     );
 
     let contact2 = new Contact(
-        "Hari",
-        "Karthick",
-        "Chennai Area",
+        "Arun",
+        "Kumar",
+        "Anna Nagar",
         "Chennai",
         "TamilNadu",
         "600001",
         "9123456789",
-        "hari2@gmail.com"
+        "arun@gmail.com"
     );
 
     addressBook.addContact(contact1);
     addressBook.addContact(contact2);
+
+    console.log("\nSearch Result:");
+    let searchResult = addressBook.searchByCityOrState("Chennai", "UttarPradesh");
+    searchResult.forEach(contact => console.log(contact.toString()));
 
 } catch (error) {
     console.log(error.message);
