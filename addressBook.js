@@ -80,6 +80,24 @@ class AddressBook {
             console.log(contact.toString());
         });
     }
+
+    editContact(firstName, newDetails) {
+        let contact = this.contacts.find(contact => contact.firstName === firstName);
+
+        if (!contact) {
+            console.log("Contact not found");
+            return;
+        }
+
+        contact.address = newDetails.address || contact.address;
+        contact.city = newDetails.city || contact.city;
+        contact.state = newDetails.state || contact.state;
+        contact.zip = newDetails.zip || contact.zip;
+        contact.phoneNumber = newDetails.phoneNumber || contact.phoneNumber;
+        contact.email = newDetails.email || contact.email;
+
+        console.log("Contact updated successfully");
+    }
 }
 
 let addressBook = new AddressBook();
@@ -97,6 +115,16 @@ try {
     );
 
     addressBook.addContact(contact1);
+    addressBook.displayContacts();
+
+    console.log("\nEditing Contact:");
+    addressBook.editContact("Hari", {
+        city: "Chennai",
+        state: "TamilNadu",
+        phoneNumber: "9123456789"
+    });
+
+    console.log("\nAfter Editing:");
     addressBook.displayContacts();
 
 } catch (error) {
