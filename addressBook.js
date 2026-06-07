@@ -1,0 +1,83 @@
+class Contact {
+    constructor(firstName, lastName, address, city, state, zip, phoneNumber, email) {
+        this.firstName = this.validateName(firstName, "First Name");
+        this.lastName = this.validateName(lastName, "Last Name");
+        this.address = this.validateAddress(address, "Address");
+        this.city = this.validateAddress(city, "City");
+        this.state = this.validateAddress(state, "State");
+        this.zip = this.validateZip(zip);
+        this.phoneNumber = this.validatePhoneNumber(phoneNumber);
+        this.email = this.validateEmail(email);
+    }
+
+    validateName(name, fieldName) {
+        let nameRegex = /^[A-Z][a-zA-Z]{2,}$/;
+
+        if (!nameRegex.test(name)) {
+            throw new Error(`${fieldName} should start with capital letter and have minimum 3 characters`);
+        }
+
+        return name;
+    }
+
+    validateAddress(value, fieldName) {
+        let addressRegex = /^[a-zA-Z0-9\s]{4,}$/;
+
+        if (!addressRegex.test(value)) {
+            throw new Error(`${fieldName} should have minimum 4 characters`);
+        }
+
+        return value;
+    }
+
+    validateZip(zip) {
+        let zipRegex = /^[0-9]{6}$/;
+
+        if (!zipRegex.test(zip)) {
+            throw new Error("Zip code should be exactly 6 digits");
+        }
+
+        return zip;
+    }
+
+    validatePhoneNumber(phoneNumber) {
+        let phoneRegex = /^[0-9]{10}$/;
+
+        if (!phoneRegex.test(phoneNumber)) {
+            throw new Error("Phone number should be exactly 10 digits");
+        }
+
+        return phoneNumber;
+    }
+
+    validateEmail(email) {
+        let emailRegex = /^[a-zA-Z0-9]+([._+-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9]+\.[a-zA-Z]{2,4}$/;
+
+        if (!emailRegex.test(email)) {
+            throw new Error("Invalid Email Format");
+        }
+
+        return email;
+    }
+
+    toString() {
+        return `Name: ${this.firstName} ${this.lastName}, Address: ${this.address}, City: ${this.city}, State: ${this.state}, Zip: ${this.zip}, Phone: ${this.phoneNumber}, Email: ${this.email}`;
+    }
+}
+
+try {
+    let contact = new Contact(
+        "Hari",
+        "Karthick",
+        "Noida Sector 126",
+        "Noida",
+        "UttarPradesh",
+        "201301",
+        "9876543210",
+        "hari@gmail.com"
+    );
+
+    console.log(contact.toString());
+} catch (error) {
+    console.log(error.message);
+}
