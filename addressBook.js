@@ -71,6 +71,17 @@ class AddressBook {
     }
 
     addContact(contact) {
+        let duplicateCount = this.contacts
+            .filter(existingContact =>
+                existingContact.firstName === contact.firstName &&
+                existingContact.lastName === contact.lastName
+            )
+            .reduce(count => count + 1, 0);
+
+        if (duplicateCount > 0) {
+            throw new Error("Duplicate contact found. Contact already exists.");
+        }
+
         this.contacts.push(contact);
         console.log("Contact added successfully");
     }
@@ -130,8 +141,19 @@ try {
         "hari@gmail.com"
     );
 
+    let contact2 = new Contact(
+        "Hari",
+        "Karthick",
+        "Chennai Area",
+        "Chennai",
+        "TamilNadu",
+        "600001",
+        "9123456789",
+        "hari2@gmail.com"
+    );
+
     addressBook.addContact(contact1);
-    console.log("Total Contacts:", addressBook.getContactCount());
+    addressBook.addContact(contact2);
 
 } catch (error) {
     console.log(error.message);
