@@ -157,6 +157,24 @@ class AddressBook {
             contact1.firstName.localeCompare(contact2.firstName)
         );
     }
+
+    sortByCity() {
+        return this.contacts.sort((contact1, contact2) =>
+            contact1.city.localeCompare(contact2.city)
+        );
+    }
+
+    sortByState() {
+        return this.contacts.sort((contact1, contact2) =>
+            contact1.state.localeCompare(contact2.state)
+        );
+    }
+
+    sortByZip() {
+        return this.contacts.sort((contact1, contact2) =>
+            contact1.zip.localeCompare(contact2.zip)
+        );
+    }
 }
 
 let addressBook = new AddressBook();
@@ -199,8 +217,61 @@ try {
     addressBook.addContact(contact2);
     addressBook.addContact(contact3);
 
-    console.log("\nContacts Sorted by Name:");
-    addressBook.sortByName().forEach(contact => console.log(contact.toString()));
+    console.log("\nAll Contacts:");
+    addressBook.displayContacts();
+
+    console.log("\nEdit Contact:");
+    addressBook.editContact("Hari", {
+        city: "Delhi",
+        state: "DelhiState",
+        phoneNumber: "9999999999"
+    });
+
+    console.log("\nAfter Editing:");
+    addressBook.displayContacts();
+
+    console.log("\nTotal Contacts:");
+    console.log(addressBook.getContactCount());
+
+    console.log("\nSearch by City or State:");
+    addressBook.searchByCityOrState("Chennai", "Karnataka")
+        .forEach(contact => console.log(contact.toString()));
+
+    console.log("\nView by City:");
+    addressBook.viewByCity("Chennai")
+        .forEach(contact => console.log(contact.toString()));
+
+    console.log("\nView by State:");
+    addressBook.viewByState("Karnataka")
+        .forEach(contact => console.log(contact.toString()));
+
+    console.log("\nCount by City Chennai:");
+    console.log(addressBook.countByCity("Chennai"));
+
+    console.log("\nCount by State Karnataka:");
+    console.log(addressBook.countByState("Karnataka"));
+
+    console.log("\nSorted by Name:");
+    addressBook.sortByName()
+        .forEach(contact => console.log(contact.toString()));
+
+    console.log("\nSorted by City:");
+    addressBook.sortByCity()
+        .forEach(contact => console.log(contact.toString()));
+
+    console.log("\nSorted by State:");
+    addressBook.sortByState()
+        .forEach(contact => console.log(contact.toString()));
+
+    console.log("\nSorted by Zip:");
+    addressBook.sortByZip()
+        .forEach(contact => console.log(contact.toString()));
+
+    console.log("\nDelete Contact:");
+    addressBook.deleteContact("Arun");
+
+    console.log("\nAfter Deleting:");
+    addressBook.displayContacts();
 
 } catch (error) {
     console.log(error.message);
