@@ -131,6 +131,14 @@ class AddressBook {
             contact.city === city || contact.state === state
         );
     }
+
+    viewByCity(city) {
+        return this.contacts.filter(contact => contact.city === city);
+    }
+
+    viewByState(state) {
+        return this.contacts.filter(contact => contact.state === state);
+    }
 }
 
 let addressBook = new AddressBook();
@@ -161,9 +169,11 @@ try {
     addressBook.addContact(contact1);
     addressBook.addContact(contact2);
 
-    console.log("\nSearch Result:");
-    let searchResult = addressBook.searchByCityOrState("Chennai", "UttarPradesh");
-    searchResult.forEach(contact => console.log(contact.toString()));
+    console.log("\nPersons in Noida:");
+    addressBook.viewByCity("Noida").forEach(contact => console.log(contact.toString()));
+
+    console.log("\nPersons in TamilNadu:");
+    addressBook.viewByState("TamilNadu").forEach(contact => console.log(contact.toString()));
 
 } catch (error) {
     console.log(error.message);
