@@ -110,6 +110,10 @@ class AddressBook {
             console.log("Contact not found");
         }
     }
+
+    getContactCount() {
+        return this.contacts.reduce(count => count + 1, 0);
+    }
 }
 
 let addressBook = new AddressBook();
@@ -127,13 +131,7 @@ try {
     );
 
     addressBook.addContact(contact1);
-    addressBook.displayContacts();
-
-    console.log("\nDeleting Contact:");
-    addressBook.deleteContact("Hari");
-
-    console.log("\nAfter Deleting:");
-    addressBook.displayContacts();
+    console.log("Total Contacts:", addressBook.getContactCount());
 
 } catch (error) {
     console.log(error.message);
