@@ -98,6 +98,18 @@ class AddressBook {
 
         console.log("Contact updated successfully");
     }
+
+    deleteContact(firstName) {
+        let initialLength = this.contacts.length;
+
+        this.contacts = this.contacts.filter(contact => contact.firstName !== firstName);
+
+        if (this.contacts.length < initialLength) {
+            console.log("Contact deleted successfully");
+        } else {
+            console.log("Contact not found");
+        }
+    }
 }
 
 let addressBook = new AddressBook();
@@ -117,14 +129,10 @@ try {
     addressBook.addContact(contact1);
     addressBook.displayContacts();
 
-    console.log("\nEditing Contact:");
-    addressBook.editContact("Hari", {
-        city: "Chennai",
-        state: "TamilNadu",
-        phoneNumber: "9123456789"
-    });
+    console.log("\nDeleting Contact:");
+    addressBook.deleteContact("Hari");
 
-    console.log("\nAfter Editing:");
+    console.log("\nAfter Deleting:");
     addressBook.displayContacts();
 
 } catch (error) {
