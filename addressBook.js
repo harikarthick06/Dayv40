@@ -65,8 +65,27 @@ class Contact {
     }
 }
 
+class AddressBook {
+    constructor() {
+        this.contacts = [];
+    }
+
+    addContact(contact) {
+        this.contacts.push(contact);
+        console.log("Contact added successfully");
+    }
+
+    displayContacts() {
+        this.contacts.forEach(contact => {
+            console.log(contact.toString());
+        });
+    }
+}
+
+let addressBook = new AddressBook();
+
 try {
-    let contact = new Contact(
+    let contact1 = new Contact(
         "Hari",
         "Karthick",
         "Noida Sector 126",
@@ -77,7 +96,9 @@ try {
         "hari@gmail.com"
     );
 
-    console.log(contact.toString());
+    addressBook.addContact(contact1);
+    addressBook.displayContacts();
+
 } catch (error) {
     console.log(error.message);
 }
