@@ -151,6 +151,12 @@ class AddressBook {
             .filter(contact => contact.state === state)
             .reduce(count => count + 1, 0);
     }
+
+    sortByName() {
+        return this.contacts.sort((contact1, contact2) =>
+            contact1.firstName.localeCompare(contact2.firstName)
+        );
+    }
 }
 
 let addressBook = new AddressBook();
@@ -178,11 +184,23 @@ try {
         "arun@gmail.com"
     );
 
+    let contact3 = new Contact(
+        "Vijay",
+        "Raj",
+        "Whitefield",
+        "Bangalore",
+        "Karnataka",
+        "560066",
+        "9012345678",
+        "vijay@gmail.com"
+    );
+
     addressBook.addContact(contact1);
     addressBook.addContact(contact2);
+    addressBook.addContact(contact3);
 
-    console.log("Count by City Noida:", addressBook.countByCity("Noida"));
-    console.log("Count by State TamilNadu:", addressBook.countByState("TamilNadu"));
+    console.log("\nContacts Sorted by Name:");
+    addressBook.sortByName().forEach(contact => console.log(contact.toString()));
 
 } catch (error) {
     console.log(error.message);
